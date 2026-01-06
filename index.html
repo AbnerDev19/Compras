@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#d9a404">
+    <title>Smart List</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header>
+            <div class="brand">
+                <i class="fas fa-layer-group"></i> Smart<span>List</span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="btnSelectMode" onclick="toggleSelectionMode()" title="Selecionar Vários">
+                <i class="fas fa-check-double"></i>
+            </button>
+                <button class="icon-btn" onclick="exportWhatsApp()" title="Enviar no WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </button>
+                <button class="icon-btn" onclick="toggleTheme()" title="Tema Escuro">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            </div>
+        </header>
+
+        <section class="budget-card" id="budgetCard">
+            <div class="budget-top">
+                <div class="input-wrapper">
+                    <label>Orçamento</label>
+                    <input type="number" id="budgetInput" placeholder="0,00" inputmode="decimal">
+                </div>
+                <div class="budget-info">
+                    <span id="budgetRemaining">R$ 0,00</span>
+                    <label>Disponível</label>
+                </div>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-box">
+                <label>Carrinho</label>
+                <div class="stat-value highlight" id="totalShop">R$ 0,00</div>
+            </div>
+            <div class="stat-box">
+                <label>Estoque</label>
+                <div class="stat-value" id="totalStock">R$ 0,00</div>
+            </div>
+        </section>
+
+        <section class="input-card">
+            <input type="text" id="itemName" placeholder="Adicionar item..." enterkeyhint="enter">
+            <div class="input-row">
+                <select id="itemCategory">
+                <option value="other">📦 Geral</option>
+                <option value="food">🍔 Comida</option>
+                <option value="cleaning">🧹 Limpeza</option>
+                <option value="hygiene">🛁 Higiene</option>
+                <option value="fruit">🥦 Hortifruti</option>
+                <option value="drink">🥤 Bebidas</option>
+                <option value="pets">🐶 Pets</option>
+            </select>
+                <button class="qty-btn-quick" id="btnQuickQty" onclick="cycleQuickQty()">1x</button>
+                <button class="add-btn" onclick="addItem()"><i class="fas fa-plus"></i></button>
+            </div>
+        </section>
+
+        <div class="lists-area">
+            <div class="list-header">
+                <span>Para Comprar</span>
+                <span class="badge" id="countShop">0</span>
+            </div>
+            <ul id="shoppingList"></ul>
+            <div id="emptyShop" class="empty-state">
+                <i class="fas fa-basket-shopping"></i>
+                <p>Sua lista está vazia</p>
+            </div>
+
+            <div class="list-header mt-large">
+                <span>Estoque / Guardado</span>
+                <span class="badge gray" id="countStock">0</span>
+            </div>
+            <ul id="stockList" class="stock-list"></ul>
+        </div>
+
+    </div>
+
+    <div class="bulk-bar" id="bulkBar">
+        <div class="bulk-text"><span id="selectedCount">0</span> itens</div>
+        <div class="bulk-buttons">
+            <button class="bulk-btn" onclick="bulkMove()">
+            <i class="fas fa-exchange-alt"></i> Mover
+        </button>
+            <button class="bulk-btn delete" onclick="bulkDelete()">
+            <i class="fas fa-trash"></i>
+        </button>
+            <button class="bulk-btn close" onclick="toggleSelectionMode()">
+            <i class="fas fa-times"></i>
+        </button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-box">
+            <h3>Editar Item</h3>
+
+            <label class="modal-label">Preço Unitário</label>
+            <input type="number" id="modalPrice" class="modal-input" placeholder="0,00" inputmode="decimal">
+
+            <label class="modal-label">Quantidade</label>
+            <div class="qty-selector">
+                <button onclick="adjustModalQty(-1)">-</button>
+                <input type="number" id="modalQty" readonly>
+                <button onclick="adjustModalQty(1)">+</button>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                <button class="btn-save" onclick="saveModal()">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
